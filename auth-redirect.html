@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Signing in to Genshin Timer…</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: #111;
+        color: #eee;
+      }
+      p { font-size: 1.1rem; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <p id="msg">Redirecting back to Genshin Timer…</p>
+    <script>
+      // Encode the full current URL (which contains the Firebase sign-in link)
+      // and redirect to the Overwolf app via its registered URL scheme.
+      const appUrl = 'genshintimer://auth?' + encodeURIComponent(window.location.href);
+      window.location.href = appUrl;
+
+      // Fallback message if the redirect doesn't work
+      setTimeout(() => {
+        document.getElementById('msg').textContent =
+          'Could not open Genshin Timer automatically. Make sure Overwolf is running.';
+      }, 3000);
+    </script>
+  </body>
+</html>
