@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -14,7 +14,10 @@
         background: #111;
         color: #eee;
       }
-      p { font-size: 1.1rem; opacity: 0.8; }
+      p {
+        font-size: 1.1rem;
+        opacity: 0.8;
+      }
     </style>
   </head>
   <body>
@@ -25,10 +28,11 @@
       const appUrl = 'genshintimer://auth?' + encodeURIComponent(window.location.href);
       window.location.href = appUrl;
 
+      window.open(appUrl, '_blank');
+
       // Fallback message if the redirect doesn't work
       setTimeout(() => {
-        document.getElementById('msg').textContent =
-          'Could not open Genshin Timer automatically. Make sure Overwolf is running.';
+        document.getElementById('msg').textContent = 'Could not open Genshin Timer automatically. Make sure Overwolf is running.';
       }, 3000);
     </script>
   </body>
