@@ -23,17 +23,24 @@
   <body>
     <p id="msg">Redirecting back to Genshin Timer…</p>
     <script>
-      // Encode the full current URL (which contains the Firebase sign-in link)
-      // and redirect to the Overwolf app via its registered URL scheme.
-      const appUrl = 'genshintimer://auth?' + encodeURIComponent(window.location.href);
-      window.location.href = appUrl;
+      // Google OAuth implicit flow returns the access token in the URL hash fragment:
+      // #access_token=ya29.xxx&token_type=Bearer&expires_in=3599&scope=...
+      var params = new URLSearchParams(window.location.hash.substring(1));
+      var accessToken = params.get('access_token');
 
-      window.open(appUrl, '_blank');
+      if (accessToken) {
+        var appUrl = 'genshintimer://auth/?' + encodeURIComponent(accessToken);
+        window.location.href = appUrl;
 
-      // Fallback message if the redirect doesn't work
-      setTimeout(() => {
-        document.getElementById('msg').textContent = 'Could not open Genshin Timer automatically. Make sure Overwolf is running.';
-      }, 3000);
+        // Fallback message if the redirect doesn't work
+        setTimeout(function () {
+          document.getElementById('msg').textContent =
+            'Could not open Genshin Timer automatically. Make sure Overwolf is running.';
+        }, 3000);
+      } else {
+        document.getElementById('msg').textContent =
+          'Sign-in failed. Please try again from the app.';
+      }
     </script>
   </body>
 </html>
