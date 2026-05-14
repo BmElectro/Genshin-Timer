@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genshin Timer Uninstall Survey</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #111;
+        color: #eee;
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      main {
+        width: min(760px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0 72px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        color: #f1f1f1;
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        margin: 0 0 32px;
+        color: #b8b8b8;
+        font-size: 1rem;
+      }
+
+      form {
+        display: grid;
+        gap: 24px;
+      }
+
+      fieldset {
+        margin: 0;
+        padding: 22px;
+        border: 1px solid #2b2b2b;
+        border-radius: 8px;
+        background: #171717;
+      }
+
+      legend {
+        padding: 0 6px;
+        color: #e8c97a;
+        font-weight: 700;
+      }
+
+      label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 12px;
+        color: #ddd;
+      }
+
+      input[type='radio'],
+      input[type='checkbox'] {
+        margin-top: 4px;
+        accent-color: #e8c97a;
+      }
+
+      textarea,
+      input[type='email'] {
+        width: 100%;
+        margin-top: 12px;
+        border: 1px solid #333;
+        border-radius: 6px;
+        background: #101010;
+        color: #eee;
+        font: inherit;
+        padding: 12px;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .hint {
+        margin: 10px 0 0;
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      button {
+        border: 0;
+        border-radius: 6px;
+        background: #e8c97a;
+        color: #111;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 0 18px;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+
+      .status {
+        color: #b8b8b8;
+        min-height: 24px;
+      }
+
+      .error {
+        color: #ff9b9b;
+      }
+
+      .success {
+        color: #9be7b0;
+      }
+
+      footer {
+        margin-top: 32px;
+        color: #777;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Genshin Timer uninstall survey</h1>
+      <p class="intro">
+        A short answer helps us understand what to fix next. This page runs in your browser and submits directly to our Firebase database.
+      </p>
+
+      <form id="survey-form">
+        <fieldset>
+          <legend>Why are you uninstalling?</legend>
+          <label><input type="radio" name="reason" value="no_longer_need" required /> I do not need timer reminders anymore</label>
+          <label><input type="radio" name="reason" value="stopped_playing" /> I stopped playing Genshin Impact</label>
+          <label><input type="radio" name="reason" value="missing_features" /> It was missing something I needed</label>
+          <label><input type="radio" name="reason" value="bugs" /> I ran into bugs or broken behavior</label>
+          <label><input type="radio" name="reason" value="performance" /> It affected performance or felt too heavy</label>
+          <label><input type="radio" name="reason" value="ads" /> The ads were annoying</label>
+          <label><input type="radio" name="reason" value="privacy" /> I had privacy or account concerns</label>
+          <label><input type="radio" name="reason" value="other" /> Other</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>How useful was Genshin Timer?</legend>
+          <label><input type="radio" name="usefulness" value="5" required /> Very useful</label>
+          <label><input type="radio" name="usefulness" value="4" /> Useful</label>
+          <label><input type="radio" name="usefulness" value="3" /> Neutral</label>
+          <label><input type="radio" name="usefulness" value="2" /> Not very useful</label>
+          <label><input type="radio" name="usefulness" value="1" /> Not useful at all</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What should we improve?</legend>
+          <label><input type="checkbox" name="improvements" value="timer_accuracy" /> Timer accuracy and reset handling</label>
+          <label><input type="checkbox" name="improvements" value="overlay_design" /> In-game overlay design</label>
+          <label><input type="checkbox" name="improvements" value="setup" /> First-time setup</label>
+          <label><input type="checkbox" name="improvements" value="sync" /> Account sync</label>
+          <label><input type="checkbox" name="improvements" value="custom_timers" /> Custom timers</label>
+          <label><input type="checkbox" name="improvements" value="performance" /> Performance</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Anything else?</legend>
+          <textarea
+            id="feedback"
+            name="feedback"
+            maxlength="3000"
+            placeholder="Tell us what happened or what would make the app worth reinstalling."
+          ></textarea>
+          <p class="hint">Optional. Please do not include passwords or sensitive personal information.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact email</legend>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="Optional" />
+          <p class="hint">Only add this if you are okay with us contacting you about the feedback.</p>
+        </fieldset>
+
+        <div class="actions">
+          <button id="submit-button" type="submit">Submit feedback</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <footer></footer>
+    </main>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+      import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
+      import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+      const RECAPTCHA_V3_SITE_KEY = '6LfbvuksAAAAABi-aUfWhnnUCx8zKpb1gLh5eYU_';
+
+      const firebaseApp = initializeApp({
+        apiKey: 'AIzaSyDLPq2P_qZPOXYFjhUH-gN4njjHk5jsDDI',
+        authDomain: 'genshin-timer-3fa70.firebaseapp.com',
+        projectId: 'genshin-timer-3fa70',
+        storageBucket: 'genshin-timer-3fa70.firebasestorage.app',
+        messagingSenderId: '910398975257',
+        appId: '1:910398975257:web:425037ba128fe69a7ea988',
+        measurementId: 'G-Y7SVCHKV0W',
+      });
+
+      initializeAppCheck(firebaseApp, {
+        provider: new ReCaptchaV3Provider(RECAPTCHA_V3_SITE_KEY),
+        isTokenAutoRefreshEnabled: true,
+      });
+
+      const db = getFirestore(firebaseApp);
+      const form = document.getElementById('survey-form');
+      const status = document.getElementById('status');
+      const submitButton = document.getElementById('submit-button');
+      const params = new URLSearchParams(window.location.search);
+
+      function getCheckedValues(name) {
+        return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((input) => input.value);
+      }
+
+      function getMetadata() {
+        return {
+          source: params.get('source') || null,
+          appVersion: params.get('appVersion') || null,
+          appUserId: params.get('appUserId') || null,
+          installedAt: params.get('installedAt') || null,
+          overwolfUserId: params.get('overwolfUserId') || null,
+          overwolfUsername: params.get('overwolfUsername') || null,
+          overwolfDisplayName: params.get('overwolfDisplayName') || null,
+          overwolfUuid: params.get('overwolfUuid') || null,
+          userAgent: navigator.userAgent,
+          pageUrl: window.location.href,
+        };
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        submitButton.disabled = true;
+        status.className = 'status';
+        status.textContent = 'Submitting...';
+
+        try {
+          const formData = new FormData(form);
+          await addDoc(collection(db, 'uninstall_survey_responses'), {
+            reason: formData.get('reason'),
+            usefulness: Number(formData.get('usefulness')),
+            improvements: getCheckedValues('improvements'),
+            feedback: String(formData.get('feedback') || '').trim(),
+            email: String(formData.get('email') || '').trim() || null,
+            metadata: getMetadata(),
+            createdAt: serverTimestamp(),
+          });
+
+          form.reset();
+          status.className = 'status success';
+          status.textContent = 'Thank you. Your feedback was submitted.';
+        } catch (error) {
+          console.error(error);
+          status.className = 'status error';
+          status.textContent = 'Could not submit feedback. Please try again.';
+          submitButton.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
